@@ -75,7 +75,7 @@ public class GameManager : MonoBehaviour
         ui.livesText.text = $"Lives {lives}";        // the hearts have their own bar
     }
 
-    void ShowHint(string message)
+    public void ShowHint(string message)
     {
         if (hint != null) StopCoroutine(hint);
         hint = StartCoroutine(Hint(message));
