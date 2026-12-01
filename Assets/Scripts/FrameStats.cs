@@ -9,7 +9,8 @@ using UnityEngine;
 /// In a release build it switches itself off.
 ///
 /// "Batches Count" is the counter to read. Unity 6000.6, which this was made in, does not have it any more
-/// (asking for it gives 0 and no error). There the batches are the sum of the draw call counters it does have.
+/// (the recorder even says it is valid, and then reads 0 with no error). So when it reads 0, the batches are
+/// the sum of the draw call counters this version does have.
 /// </summary>
 public class FrameStats : MonoBehaviour
 {
@@ -40,7 +41,6 @@ public class FrameStats : MonoBehaviour
         // the names have to be exact: a wrong one reads 0 without any error
         batches = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
         gcAlloc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
-        if (batches.Valid) return;
         parts = new ProfilerRecorder[Parts.Length];
         for (int i = 0; i < Parts.Length; i++) parts[i] = ProfilerRecorder.StartNew(ProfilerCategory.Render, Parts[i]);
     }
@@ -49,14 +49,15 @@ public class FrameStats : MonoBehaviour
     {
         batches.Dispose();
         gcAlloc.Dispose();
-        if (parts == null) return;
+        if (parts == null) return;       // a release build never started them
         for (int i = 0; i < parts.Length; i++) parts[i].Dispose();
         parts = null;
     }
 
     long Batches()
     {
-        if (parts == null) return batches.LastValue;
+        long counted = batches.Valid ? batches.LastValue : 0;
+        if (counted > 0) return counted;
         long sum = 0;
         for (int i = 0; i < parts.Length; i++) sum += parts[i].LastValue;
         return sum;
