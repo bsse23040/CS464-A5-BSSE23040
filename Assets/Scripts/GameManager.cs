@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
     int score;
     bool respawning, ended;
     int shownBoost = -1;
+    float nextGoalHint;
     Coroutine hint;
     PlayerController controller;
 
@@ -51,7 +52,7 @@ public class GameManager : MonoBehaviour
         int tenths = Mathf.CeilToInt(controller.BoostLeft * 10f);
         if (tenths == shownBoost) return;
         shownBoost = tenths;
-        ui.SetBoost(tenths > 0 ? $"Speed boost: {tenths / 10f:0.0} s" : "");
+        ui.SetBoost(tenths / 10f);
     }
 
     // ---------------------------------------------------------------- score and win
@@ -66,16 +67,22 @@ public class GameManager : MonoBehaviour
     {
         if (ended) return;
         if (score >= targetScore) Win();
-        else ShowHint($"Collect {targetScore - score} more coin{(targetScore - score == 1 ? "" : "s")} first!");
+        // the goal asks every physics step while the player stands on it, so the words are only built once in two seconds
+        else if (Time.time >= nextGoalHint)
+        {
+            nextGoalHint = Time.time + 2f;
+            ShowHint($"Collect {targetScore - score} more coin{(targetScore - score == 1 ? "" : "s")} first!");
+        }
     }
 
     public void UpdateUI()
     {
-        ui.scoreText.text = $"Coins {score} / {targetScore}";
-        ui.livesText.text = $"Lives {lives}";        // the hearts have their own bar
+        // SetText writes the numbers into the text without making a new string
+        ui.scoreText.SetText("Coins {0} / {1}", (float)score, (float)targetScore);
+        ui.livesText.SetText("Lives {0}", (float)lives);    // the hearts have their own bar
     }
 
-    void ShowHint(string message)
+    public void ShowHint(string message)
     {
         if (hint != null) StopCoroutine(hint);
         hint = StartCoroutine(Hint(message));

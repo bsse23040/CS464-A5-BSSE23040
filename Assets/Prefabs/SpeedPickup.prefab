@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 7913337362845051416}
   - component: {fileID: 2105595989552170852}
   - component: {fileID: 7358669990842220015}
+  - component: {fileID: 1410343606578545338}
   m_Layer: 0
   m_Name: SpeedPickup
   m_TagString: Untagged
@@ -159,6 +160,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   multiplier: 1.6
   duration: 5
-  spinSpeed: 90
   pickupClip: {fileID: 8300000, guid: 6f13d15d3c529944785ef1460341b6a7, type: 3}
   burst: {fileID: 1048541016540991592, guid: 2fc9cf118f0bdde459c7e64b7f15f821, type: 3}
+--- !u!114 &1410343606578545338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5498542634545401512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b775cf76b0e7e094b8e2032f1f4200c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupSpin
+  visual: {fileID: 5815854342239275529}
+  degreesPerSecond: 90
+  bobHeight: 0.15
+  bobSpeed: 1
+  bobPhase: 0

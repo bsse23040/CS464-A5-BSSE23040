@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8233079312301073142}
   - component: {fileID: 1627919144766703845}
+  - component: {fileID: 8935344739554674490}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -54,3 +55,18 @@ MonoBehaviour:
   player: {fileID: 0}
   respawnPoint: {fileID: 0}
   ui: {fileID: 0}
+--- !u!114 &8935344739554674490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6136522161707097799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff09814347112f14eb21d722318f166b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BurstPool
+  prefab: {fileID: 831458883934693242, guid: 2fc9cf118f0bdde459c7e64b7f15f821, type: 3}
+  prewarm: 6
+  life: 1.2
