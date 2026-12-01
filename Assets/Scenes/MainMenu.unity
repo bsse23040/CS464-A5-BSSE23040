@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogColor: {r: 0, g: 0, b: 0, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.2901961, g: 0.33333334, b: 0.40784314, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2302,6 +2302,142 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805850422}
   m_CullTransparentMesh: 1
+--- !u!1 &840772708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 840772710}
+  - component: {fileID: 840772709}
+  m_Layer: 0
+  m_Name: Level Look
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &840772709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840772708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1389db008305d48987264e2dc6853e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLighting
+  sun: {fileID: 0}
+  looks:
+  - mood: Menu
+    sun:
+      serializedVersion: 2
+      rgba: 4294967295
+    intensity: 0.6
+    ambient:
+      serializedVersion: 2
+      rgba: 4285027658
+    fog:
+      serializedVersion: 2
+      rgba: 4278190080
+    fogDensity: 0
+    sky:
+      serializedVersion: 2
+      rgba: 4279899144
+  - mood: Morning
+    sun:
+      serializedVersion: 2
+      rgba: 4290766591
+    intensity: 1.05
+    ambient:
+      serializedVersion: 2
+      rgba: 4289103215
+    fog:
+      serializedVersion: 2
+      rgba: 4292527284
+    fogDensity: 0.006
+    sky:
+      serializedVersion: 2
+      rgba: 4292527284
+  - mood: Sunset
+    sun:
+      serializedVersion: 2
+      rgba: 4284129279
+    intensity: 0.9
+    ambient:
+      serializedVersion: 2
+      rgba: 4286206549
+    fog:
+      serializedVersion: 2
+      rgba: 4285239241
+    fogDensity: 0.009
+    sky:
+      serializedVersion: 2
+      rgba: 4285239241
+  - mood: Embers
+    sun:
+      serializedVersion: 2
+      rgba: 4290545262
+    intensity: 0.3
+    ambient:
+      serializedVersion: 2
+      rgba: 4283052071
+    fog:
+      serializedVersion: 2
+      rgba: 4280423181
+    fogDensity: 0.016
+    sky:
+      serializedVersion: 2
+      rgba: 4280423181
+  - mood: Frost
+    sun:
+      serializedVersion: 2
+      rgba: 4294959800
+    intensity: 0.48
+    ambient:
+      serializedVersion: 2
+      rgba: 4285419572
+    fog:
+      serializedVersion: 2
+      rgba: 4282395410
+    fogDensity: 0.02
+    sky:
+      serializedVersion: 2
+      rgba: 4282395410
+  - mood: Storm
+    sun:
+      serializedVersion: 2
+      rgba: 4292265660
+    intensity: 0.62
+    ambient:
+      serializedVersion: 2
+      rgba: 4284897101
+    fog:
+      serializedVersion: 2
+      rgba: 4283187513
+    fogDensity: 0.024
+    sky:
+      serializedVersion: 2
+      rgba: 4283187513
+--- !u!4 &840772710
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840772708}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &882249670
 GameObject:
   m_ObjectHideFlags: 0
@@ -5440,3 +5576,4 @@ SceneRoots:
   - {fileID: 1203962262}
   - {fileID: 323094811}
   - {fileID: 1402260757}
+  - {fileID: 840772710}
