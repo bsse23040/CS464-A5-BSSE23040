@@ -34,10 +34,11 @@ public class LevelUI : MonoBehaviour
         hintText.text = message;
     }
 
-    public void SetBoost(string message)
+    // seconds of speed boost left, 0 when there is none
+    public void SetBoost(float seconds)
     {
-        boostPanel.SetActive(message.Length > 0);
-        boostText.text = message;
+        boostPanel.SetActive(seconds > 0f);
+        if (seconds > 0f) boostText.SetText("Speed boost: {0:1} s", seconds);
     }
 
     public void ShowWin(string title, string nextLabel, float time, bool newBest, float best)

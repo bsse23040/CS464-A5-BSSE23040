@@ -9,14 +9,13 @@ public class PowerUp : MonoBehaviour
     [SerializeField] float multiplier = 1.6f;
     [SerializeField] float duration = 5f;        // seconds
     [SerializeField] AudioClip pickupClip;
-    [SerializeField] GameObject burst;
 
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
         other.GetComponent<PlayerController>().BoostSpeed(multiplier, duration);
         if (SfxPlayer.Instance != null) SfxPlayer.Instance.Play(pickupClip);
-        if (burst != null) Instantiate(burst, transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        if (BurstPool.Instance != null) BurstPool.Instance.Play(transform.position);
+        gameObject.SetActive(false);
     }
 }
