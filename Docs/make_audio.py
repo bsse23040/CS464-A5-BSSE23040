@@ -1,5 +1,5 @@
 """
-Makes every sound and the music track for Assignment 04.
+Makes every sound and the music track for the game (Assignment 04, and the two door sounds of Assignment 05).
 
 Nothing here is recorded or downloaded. Each sound is built from sine waves, a little noise and an
 envelope (how loud it is over time). Run it from the repo folder:
@@ -105,6 +105,27 @@ def goal_beacon():
     write("goal_beacon.wav", chime, 0.55)
 
 
+# ---------------------------------------------------------------- the door (Assignment 05)
+def door_open():
+    # a latch letting go (two sharp ticks) and then a short, low creak
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    tick = rng.standard_normal(int(0.012 * SR)) * np.exp(-np.arange(int(0.012 * SR)) / SR * 380)
+    creak_freq = 170 + 55 * np.sin(2 * np.pi * 5.5 * t)
+    creak = np.sign(np.sin(2 * np.pi * np.cumsum(creak_freq) / SR)) * smooth_noise(n, 30)
+    creak *= np.minimum(1, t / 0.08) * np.exp(-6 * t)
+    write("door_open.wav", place(0.55, [(0.0, tick), (0.035, tick * 0.7), (0.05, creak[:int(0.45 * SR)] * 1.6)]), 0.7)
+
+
+def door_shut():
+    # a heavy thud that falls in pitch, with a little knock of noise on top
+    n = int(0.4 * SR)
+    t = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * np.cumsum(95 * np.exp(-12 * t) + 48) / SR) * np.exp(-13 * t)
+    knock = smooth_noise(n, 8) * np.exp(-45 * t)
+    write("door_shut.wav", thud + 0.9 * knock, 0.85)
+
+
 # ---------------------------------------------------------------- the music
 def music():
     bpm = 120
@@ -167,3 +188,4 @@ if __name__ == "__main__":
     pickup(); hit(); button(); win(); lose(); checkpoint()
     guard_hum(); goal_beacon()
     music()
+    door_open(); door_shut()
